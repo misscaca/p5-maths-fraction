@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍕 小五分數互動教室｜柔和版 v4</title>
+<style>
+:root{--ink:#334155;--muted:#64748b;--card:rgba(255,255,255,.96);--blue:#7c9cf5;--blue-dark:#4f6fd8;--green:#8fd3b0;--green-dark:#4d9e77;--orange:#f8b980;--orange-dark:#d98236;--purple:#c3b1f0;--purple-dark:#7e63c9;--pink:#f4b8c8;--red:#e88b8b;--blue-soft:#e8f0fe;--green-soft:#e9f7ef;--orange-soft:#fdf1e3;--purple-soft:#f1ecfb;--pink-soft:#fdeef2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;background:linear-gradient(130deg,#dceefb,#e6e0fa,#fde8ef,#fff3e0,#dff5ec);background-size:400% 400%;animation:flow 24s ease infinite;overflow-x:hidden}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
+header{padding:24px 16px 8px;text-align:center;color:#4b5563}h1{margin:0;font-size:clamp(1.4rem,5vw,2.1rem);color:#4f6fd8}header p{margin:6px 0 0;font-weight:600;color:#6b7280}
+main{max-width:1120px;margin:0 auto;padding:12px 10px 40px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0 16px}@media(min-width:820px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.tab{border:0;border-radius:18px;padding:15px 8px;font-weight:800;color:#4b5563;background:rgba(255,255,255,.85);box-shadow:0 5px 16px rgba(100,116,139,.12);cursor:pointer;transition:.2s}
+.tab.active{background:#fff;color:var(--blue-dark);transform:translateY(-3px);box-shadow:0 8px 20px rgba(100,116,139,.18)}
+.panel{display:none}.panel.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(100,116,139,.12)}
+h2{margin:0 0 8px;color:#4f6fd8;font-size:clamp(1.2rem,4vw,1.6rem)}h3{margin:16px 0 8px;color:#4b5563}p,li{line-height:1.65}
+.note{border-radius:14px;padding:11px;margin:10px 0;font-weight:600}.blue{background:var(--blue-soft);border-left:6px solid var(--blue)}.green{background:var(--green-soft);border-left:6px solid var(--green)}.orange{background:var(--orange-soft);border-left:6px solid var(--orange)}.purple{background:var(--purple-soft);border-left:6px solid var(--purple)}.pink{background:var(--pink-soft);border-left:6px solid var(--pink)}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}label{font-weight:800;color:#4b5563}
+input{padding:11px;border:2px solid #dbe3ee;border-radius:14px;font-size:1.05rem;max-width:105px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:16px;padding:12px 18px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8fa8ec,#a5b8f0);cursor:pointer;box-shadow:0 4px 12px rgba(124,156,245,.28);transition:.18s}
+.btn:active{transform:scale(.96)}.btn.green{background:linear-gradient(135deg,#8fd3b0,#a7dfc1);box-shadow:0 4px 12px rgba(143,211,176,.32)}.btn.orange{background:linear-gradient(135deg,#f8c493,#f8d3ab);box-shadow:0 4px 12px rgba(248,185,128,.32)}.btn.purple{background:linear-gradient(135deg,#c3b1f0,#d3c6f5);box-shadow:0 4px 12px rgba(195,177,240,.32)}.btn.ghost{background:#eef2f7;color:#4b5563;box-shadow:none}
+.pizza-wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.pizza{width:min(260px,76vw);aspect-ratio:1}.pizza svg{width:100%;height:100%;display:block}
+.pizza-caption{text-align:center;font-weight:800;margin-top:5px;color:#4b5563}
+.fraction{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;font-weight:900;color:var(--ink)}.fraction .top{border-bottom:3px solid var(--ink);padding:0 7px}.fraction .bottom{padding:0 7px}
+.candy-grid{display:flex;flex-direction:column;gap:12px;align-items:center}.candy-row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:1.45rem}.candy-cell{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#fff;box-shadow:0 2px 6px rgba(100,116,139,.12)}.candy-cell.blue{background:var(--blue-soft)}.candy-cell.green{background:var(--green-soft)}
+.group{border:3px dashed var(--purple);border-radius:14px;padding:6px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.compare{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:680px){.compare{grid-template-columns:1fr 1fr}}
+.compare-card{border:3px solid #e6ebf2;border-radius:18px;padding:12px;text-align:center}.compare-card.win{border-color:var(--green);background:var(--green-soft)}.big{font-size:1.35rem;font-weight:900}
+.slice-row{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.slice{width:26px;height:26px;border-radius:7px;background:#eef2f7;box-shadow:inset 0 0 0 2px #dbe3ee}
+.slice.b{background:#a9c4f3;box-shadow:inset 0 0 0 2px #7c9cf5}
+.slice.g{background:#a7dfc1;box-shadow:inset 0 0 0 2px #8fd3b0}
+.slice-label{font-weight:800;margin:4px 0;color:#4b5563}
+.numline{position:relative;height:80px;background:#fff;border-radius:14px;margin:14px 0;box-shadow:inset 0 0 0 2px #e6ebf2}.numline .tick{position:absolute;bottom:26px;width:2px;height:16px;background:#cbd5e1}.numline .num{position:absolute;bottom:4px;transform:translateX(-50%);font-size:.8rem;font-weight:800;color:var(--muted)}.marker{position:absolute;top:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;transform:translateX(-50%)}
+.quiz-item{border:2px solid #e6ebf2;border-radius:18px;padding:13px;margin-bottom:13px;background:#fff}.q-title{font-weight:800;margin-bottom:8px}
+.q-visual{display:flex;justify-content:center;align-items:center;background:#f8fafc;border-radius:12px;padding:8px;margin-bottom:8px;overflow:hidden}
+.q-visual svg{width:min(220px,72vw);max-height:220px;height:auto;display:block}
+
+.feedback{margin-top:9px;padding:11px;border-radius:12px;display:none;font-weight:600}.feedback.ok{display:block;background:var(--green-soft);border-left:6px solid var(--green)}.feedback.bad{display:block;background:#fdeaea;border-left:6px solid var(--red)}.feedback .why{margin-top:5px;font-weight:500}
+.progress{font-weight:900;color:#4f6fd8;margin-bottom:9px}
+.visual{margin:10px 0;padding:10px;border-radius:14px;background:#f8fafc}
+footer{text-align:center;color:#6b7280;padding:14px;font-weight:600}
+</style>
+</head>
+<body>
+<header><h1>🍕 分數互動教室</h1><p>小五數學｜pizza 分數・比較・加減・HCF・LCM</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-panel="pizza">🍕 分數</button>
+<button class="tab" data-panel="compare">⚖️ 比較分數</button>
+<button class="tab" data-panel="addsub">➕ 分數加減</button>
+<button class="tab" data-panel="hcf">🍬 HCF</button>
+<button class="tab" data-panel="lcm">🚌 LCM</button>
+<button class="tab" data-panel="quiz">✏️ 圖像練習</button>
+</div>
+<section id="pizza" class="panel active"><div class="card">
+<h2>分數＝ pizza 切件</h2>
+<p>一個 pizza 平均切成 <b>分母</b> 咁多片；<b>分子</b> 就係攞咗幾多片。</p>
+<div class="pizza-wrap"><div class="pizza"><svg id="pizzaSvg" viewBox="0 0 200 200"></svg></div>
+<div><div class="controls"><label>切成幾多片：</label><input id="pDen" type="number" min="2" max="12" value="4"><label>攞咗幾多片：</label><input id="pNum" type="number" min="0" max="12" value="3"><button class="btn orange" onclick="drawPizza()">🔄 更新 pizza</button></div><div id="pizzaNote" class="note blue"></div></div></div>
+<div class="note purple">試下輸入 <b>1/10</b> 同 <b>2/5</b>：你會見到 2/5 攞咗更多 pizza！</div>
+<h3>等值分數：同一份 pizza，切得更細</h3>
+<div class="pizza-wrap"><div class="pizza"><svg id="eq1" viewBox="0 0 200 200"></svg></div><div class="pizza"><svg id="eq2" viewBox="0 0 200 200"></svg></div></div>
+<div class="pizza-caption">1/2 ＝ 2/4：份量一樣，只是切法不同</div>
+<div class="note green">把分子和分母<b>同時</b>乘或除以同一個數，分數大小不變。</div>
+</div></section>
+<section id="compare" class="panel"><div class="card">
+<h2>邊個分數大？用 pizza 睇！</h2>
+<p>輸入兩個分數。下面會先畫「原本切法」，再把它們變成<b>相同片數</b>來比較。</p>
+<div class="controls"><label>左邊：</label><input id="c1n" type="number" min="0" value="1"><span class="big">/</span><input id="c1d" type="number" min="1" value="10"><label>右邊：</label><input id="c2n" type="number" min="0" value="2"><span class="big">/</span><input id="c2d" type="number" min="1" value="5"><button class="btn purple" onclick="drawCompare()">⚖️ 比較</button></div>
+<div class="compare">
+<div class="compare-card" id="card1"><div class="pizza"><svg id="cmp1" viewBox="0 0 200 200"></svg></div><div class="pizza-caption" id="cap1"></div></div>
+<div class="compare-card" id="card2"><div class="pizza"><svg id="cmp2" viewBox="0 0 200 200"></svg></div><div class="pizza-caption" id="cap2"></div></div>
+</div>
+<div class="note orange" id="compareNote"></div>
+<div class="visual">
+<h3>🌟 最清楚：兩個分數變成同一種切法</h3>
+<p>下面兩個 pizza 都切成 <b id="sameD">10</b> 片。藍色片代表第一個分數，綠色片代表第二個分數；片的大小完全一樣，直接數片便知道邊個大。</p>
+<div class="pizza-wrap">
+<div class="pizza"><svg id="cmpEq1" viewBox="0 0 200 200"></svg></div>
+<div class="pizza"><svg id="cmpEq2" viewBox="0 0 200 200"></svg></div>
+</div>
+<div class="pizza-caption" id="sameCaption"></div>
+<div class="slice-label">同一大細的片：直接比較片數</div>
+<div class="slice-row" id="rowBlue"></div>
+<div class="slice-label" id="rowBlueLabel"></div>
+<div class="slice-row" id="rowGreen"></div>
+<div class="slice-label" id="rowGreenLabel"></div>
+<div class="note pink">唔可以直接只比較分子，因為分母不同時，<b>每一片的大小也不同</b>。先通分，令兩個 pizza 的每一片一樣大，才可直接比較片數。</div>
+</div>
+</div></section>
+<section id="addsub" class="panel"><div class="card">
+<h2>分數加減：通分 → 加減 → 化簡 → 帶分數</h2>
+<p>要加或減分數，先把它們變成<b>相同分母</b>，然後只加減分子。最後記得檢查是否<b>假分數</b>，並寫成<b>帶分數</b>。</p>
+<div class="controls"><label>第一個分數：</label><input id="a1n" type="number" value="4"><span class="big">/</span><input id="a1d" type="number" min="1" value="5"><label>第二個分數：</label><input id="a2n" type="number" value="5"><span class="big">/</span><input id="a2d" type="number" min="1" value="8"><button class="btn green" onclick="showOp('+')">➕ 加</button><button class="btn orange" onclick="showOp('-')">➖ 減</button></div>
+<div id="addNote" class="note blue"></div>
+<div class="pizza-wrap"><div class="pizza"><svg id="add1" viewBox="0 0 200 200"></svg></div><div class="pizza"><svg id="add2" viewBox="0 0 200 200"></svg></div><div class="pizza"><svg id="add3" viewBox="0 0 200 200"></svg></div></div>
+<div class="pizza-caption" id="addCaption"></div>
+<div class="note pink"><b>帶分數是甚麼？</b>如果分子大過或等於分母，例如 57/40，即是有 1 個完整 pizza，再加上 17/40 個 pizza，所以可寫成 <b>1 17/40</b>。帶分數＝整數部分＋真分數部分。</div>
+<div class="note purple"><b>最簡分數：</b>分子和分母除了 1 以外沒有其他公因數。例如 6/8 可化簡為 3/4；但 17/40 已經是最簡，因為 17 和 40 沒有共同因數。</div>
+</div></section>
+<section id="hcf" class="panel"><div class="card">
+<h2>HCF：最多可以分幾多袋糖？</h2>
+<p>有 <b>12 粒藍色糖</b> 和 <b>18 粒綠色糖</b>。想分成若干袋，每袋藍糖數量一樣、綠糖數量也一樣，最多可分幾多袋？</p>
+<div class="candy-grid"><div><div class="candy-row" id="blueCandy"></div><div class="pizza-caption">藍色糖：12 粒</div></div><div><div class="candy-row" id="greenCandy"></div><div class="pizza-caption">綠色糖：18 粒</div></div></div>
+<div class="controls"><label>每袋藍糖數量：</label><input id="bagBlue" type="number" min="1" value="2"><label>每袋綠糖數量：</label><input id="bagGreen" type="number" min="1" value="3"><button class="btn" onclick="makeBags()">🍬 分袋看看</button><button class="btn purple" onclick="bestBags()">🏆 找最多袋</button></div>
+<div id="bagArea" class="candy-grid"></div><div id="hcfNote" class="note orange"></div>
+<div class="note blue"><b>圖像重點：</b>12 粒藍糖可排成 6 組、每組 2 粒；18 粒綠糖也可排成 6 組、每組 3 粒。所以最多可分 <b>6 袋</b>，6 就是 HCF。</div>
+</div></section>
+<section id="lcm" class="panel"><div class="card">
+<h2>LCM：幾多日後再一齊出現？</h2>
+<p>小明每 <b>4 日</b>去一次圖書館，小美每 <b>6 日</b>去一次。今日一齊去，下次幾多日後再一齊去？</p>
+<div class="numline" id="lcmLine"></div>
+<div class="controls"><label>小明每隔：</label><input id="l1" type="number" min="1" value="4"><label>小美每隔：</label><input id="l2" type="number" min="1" value="6"><button class="btn green" onclick="drawLCM()">🚌 顯示相遇日</button></div>
+<div id="lcmNote" class="note green"></div>
+<div class="visual"><h3>倍數跳躍</h3><div class="candy-grid" id="lcmJumps"></div></div>
+<div class="note purple"><b>圖像重點：</b>4 的跳躍是 4、8、12；6 的跳躍是 6、12。第一個相同位置是 12，所以 LCM 是 12。</div>
+</div></section>
+<section id="quiz" class="panel"><div class="card">
+<div class="progress" id="progress">已完成 0 / 12 題｜答對 0 題</div>
+<h2>圖像練習</h2><p>每題都有 pizza、糖果或數線圖像。輸入答案後按「檢查」。</p>
+<div id="quizArea"></div><button class="btn ghost" onclick="resetQuiz()">🔄 重新開始</button>
+</div></section>
+</main>
+<footer>為香港小五學生設計｜分數・HCF・LCM 柔和圖像化學習</footer>
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.panel).classList.add('active');}));
+function pizza(id,n,d,fill='#f8c493',empty='#eef2f7'){const svg=document.getElementById(id);if(!svg)return;let r=88,cx=100,cy=100,parts='';for(let i=0;i<d;i++){const a1=-Math.PI/2+i*2*Math.PI/d,a2=a1+2*Math.PI/d,x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2),large=(2*Math.PI/d)>Math.PI?1:0;parts+=`<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${large} 1 ${x2},${y2} Z" fill="${i<n?fill:empty}" stroke="#6d7f95" stroke-width="3"/>`;}svg.innerHTML=parts+`<circle cx="${cx}" cy="${cy}" r="12" fill="#f4b8c8" stroke="#6d7f95" stroke-width="3"/>`;}
+function drawPizza(){let d=Math.max(2,Math.min(12,+pDen.value||4)),n=Math.max(0,Math.min(d,+pNum.value||0));pDen.value=d;pNum.value=n;pizza('pizzaSvg',n,d);pizzaNote.innerHTML=`你而家攞咗 <b>${n}/${d}</b> 個 pizza。<br>整個 pizza 切成 ${d} 片，橙色片代表攞咗 ${n} 片；灰色片代表未攞的 ${d-n} 片。`;pizza('eq1',1,2);pizza('eq2',2,4);}
+drawPizza();
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function lcm(a,b){return a*b/gcd(a,b);}
+function sliceRow(id,count,total,cls){let el=document.getElementById(id);if(!el)return;let s='';for(let i=0;i<total;i++)s+=`<div class="slice ${i<count?cls:''}"></div>`;el.innerHTML=s;}
+function drawCompare(){let n1=+c1n.value,d1=Math.max(1,+c1d.value||1),n2=+c2n.value,d2=Math.max(1,+c2d.value||1);n1=Math.max(0,Math.min(d1,n1));n2=Math.max(0,Math.min(d2,n2));c1n.value=n1;c1d.value=d1;c2n.value=n2;c2d.value=d2;const v1=n1/d1,v2=n2/d2;pizza('cmp1',n1,d1,'#a9c4f3');pizza('cmp2',n2,d2,'#a7dfc1');cap1.innerHTML=`<span class="fraction"><span class="top">${n1}</span><span class="bottom">${d1}</span></span><br>切成 ${d1} 片，取 ${n1} 片`;cap2.innerHTML=`<span class="fraction"><span class="top">${n2}</span><span class="bottom">${d2}</span></span><br>切成 ${d2} 片，取 ${n2} 片`;card1.className='compare-card '+(v1>v2?'win':'');card2.className='compare-card '+(v2>v1?'win':'');let msg;if(v1>v2)msg=`左邊的 <b>${n1}/${d1}</b> 較大，因為它佔整個 pizza 的比例較多。`;else if(v2>v1)msg=`右邊的 <b>${n2}/${d2}</b> 較大，因為它佔整個 pizza 的比例較多。`;else msg='兩個分數一樣大。';let L=lcm(d1,d2),m1=L/d1,m2=L/d2,b1=n1*m1,g1=n2*m2;msg+=`<br><b>通分：</b>${n1}/${d1} = ${b1}/${L}；${n2}/${d2} = ${g1}/${L}。現在兩個 pizza 的每一片一樣大，比較片數就知道結果。`;compareNote.innerHTML=msg;sameD.textContent=L;pizza('cmpEq1',b1,L,'#a9c4f3');pizza('cmpEq2',g1,L,'#a7dfc1');sameCaption.innerHTML=`兩個 pizza 都切成 ${L} 片：藍色 ${b1} 片 vs 綠色 ${g1} 片`;sliceRow('rowBlue',b1,L,'b');sliceRow('rowGreen',g1,L,'g');rowBlueLabel.innerHTML=`藍色：${n1}/${d1} = ${b1}/${L}，即 ${b1} 片`;rowGreenLabel.innerHTML=`綠色：${n2}/${d2} = ${g1}/${L}，即 ${g1} 片`;}
+drawCompare();
+function simplify(n,d){let g=gcd(Math.abs(n),Math.abs(d));if(!g)return{n:0,d:1};return{n:n/g,d:d/g};}
+function mixedString(n,d){let sign=n<0?'-':'';n=Math.abs(n);if(d===1)return sign+n;if(n<d)return sign+n+'/'+d;let whole=Math.floor(n/d),rem=n%d;if(rem===0)return sign+whole;return `${sign}${whole} ${rem}/${d}`;}
+function showOp(sign){
+ let n1=+a1n.value,d1=Math.max(1,+a1d.value||1),n2=+a2n.value,d2=Math.max(1,+a2d.value||1);
+ let L=lcm(d1,d2),m1=L/d1,m2=L/d2,raw=n1*m1+(sign==='+'?n2*m2:-n2*m2);
+ let s=simplify(raw,L);
+ let steps=`<b>第 1 步：通分</b><br>把分母變成 ${L}：<br>${n1}/${d1} = ${n1*m1}/${L}；${n2}/${d2} = ${n2*m2}/${L}。<br><br>`;
+ steps+=`<b>第 2 步：分子${sign==='+'?'相加':'相減'}</b><br>${n1*m1} ${sign} ${n2*m2} = ${raw}，所以未化簡前是 <b>${raw}/${L}</b>。<br><br>`;
+ let finalText;
+ if(s.d===1){finalText=`<b>${s.n}</b>（整數）`;}
+ else if(Math.abs(s.n)>=s.d){let whole=Math.trunc(s.n/s.d),rem=Math.abs(s.n)%s.d;finalText=`<b>${mixedString(s.n,s.d)}</b>`;steps+=`<b>第 3 步：化簡</b><br>${raw}/${L} 的分子和分母最大公因數是 ${gcd(Math.abs(raw),L)}，所以化簡為 <b>${s.n}/${s.d}</b>。<br><br>`;steps+=`<b>第 4 步：變成帶分數</b><br>因為分子 ${Math.abs(s.n)} 大過分母 ${s.d}，這是假分數。<br>${s.d} × ${Math.abs(whole)} = ${s.d*Math.abs(whole)}，餘下 ${rem}，所以 ${s.n}/${s.d} = <b>${mixedString(s.n,s.d)}</b>。<br><br>`;}
+ else{finalText=`<b>${s.n}/${s.d}</b>`;steps+=`<b>第 3 步：化簡</b><br>${raw}/${L} 的分子和分母最大公因數是 ${gcd(Math.abs(raw),L)}，所以化簡為 <b>${s.n}/${s.d}</b>。<br><br>`;steps+=`<b>第 4 步：帶分數</b><br>因為分子 ${Math.abs(s.n)} 小於分母 ${s.d}，它已是真分數，不需要寫成帶分數。<br><br>`;}
+ steps+=`<b>最終答案：</b>${finalText}<br>它已是最簡分數（分子和分母沒有 1 以外的公因數）。`;
+ addNote.innerHTML=steps;
+ pizza('add1',n1,d1,'#a9c4f3');pizza('add2',n2,d2,'#a7dfc1');
+ pizza('add3',Math.max(0,s.n),s.d,sign==='+'?'#c3b1f0':'#f8c493');
+ addCaption.innerHTML=`${n1}/${d1} ${sign} ${n2}/${d2} = ${mixedString(s.n,s.d)}`;
+}
+showOp('+');
+function candies(id,count,color){document.getElementById(id).innerHTML=Array.from({length:count},()=>`<div class="candy-cell ${color}">${color==='blue'?'🔵':'🟢'}</div>`).join('');}
+function makeBags(){let b=+bagBlue.value,g=+bagGreen.value;if(b<1||g<1){bagArea.innerHTML='';hcfNote.innerHTML='每袋至少要有 1 粒糖。';return;}if(12%b!==0||18%g!==0){bagArea.innerHTML='';hcfNote.innerHTML=`❌ 這個分法不可行：12 粒藍糖不能平均分成每袋 ${b} 粒，或 18 粒綠糖不能平均分成每袋 ${g} 粒。`;return;}let bags=12/b;if(18/g!==bags){bagArea.innerHTML='';hcfNote.innerHTML=`❌ 藍糖可分 ${bags} 袋，但綠糖只能分 ${18/g} 袋；兩種糖必須分入<b>相同數量</b>的袋。`;return;}bagArea.innerHTML=Array.from({length:bags},(_,i)=>`<div class="group"><div class="candy-row">${'🔵'.repeat(b)}</div><div class="candy-row">${'🟢'.repeat(g)}</div><div class="pizza-caption">第 ${i+1} 袋</div></div>`).join('');hcfNote.innerHTML=`✅ 可以分成 ${bags} 袋，每袋有 ${b} 粒藍糖和 ${g} 粒綠糖。`;}
+function bestBags(){bagBlue.value=2;bagGreen.value=3;makeBags();hcfNote.innerHTML=`🏆 最多可分 <b>6 袋</b>：每袋 2 粒藍糖、3 粒綠糖。<br>因為 6 是 12 和 18 的<b>最大公因數 HCF</b>。`;}
+candies('blueCandy',12,'blue');candies('greenCandy',18,'green');makeBags();
+function drawLCM(){let a=Math.max(1,+l1.value||4),b=Math.max(1,+l2.value||6),L=lcm(a,b),max=Math.max(a*8,b*8,L+4);l1.value=a;l2.value=b;let line=document.getElementById('lcmLine');line.innerHTML='';for(let i=0;i<=max;i++){line.innerHTML+=`<div class="tick" style="left:${(i/max*94+3)}%"></div><div class="num" style="left:${(i/max*94+3)}%">${i}</div>`;}for(let i=a;i<=max;i+=a)line.innerHTML+=`<div class="marker" style="left:${(i/max*94+3)}%;background:#8fa8ec">A</div>`;for(let i=b;i<=max;i+=b)line.innerHTML+=`<div class="marker" style="left:${(i/max*94+3)}%;background:#8fd3b0">B</div>`;line.innerHTML+=`<div class="marker" style="left:${(L/max*94+3)}%;background:#c3b1f0;width:38px;height:38px;font-size:1.1rem">⭐</div>`;document.getElementById('lcmJumps').innerHTML=`<div class="group"><div class="candy-row">${Array.from({length:Math.min(8,L/a)},(_,i)=>`<div class="candy-cell blue">${a*(i+1)}</div>`).join('')}</div><div class="pizza-caption">${a} 的倍數</div></div><div class="group"><div class="candy-row">${Array.from({length:Math.min(8,L/b)},(_,i)=>`<div class="candy-cell green">${b*(i+1)}</div>`).join('')}</div><div class="pizza-caption">${b} 的倍數</div></div>`;document.getElementById('lcmNote').innerHTML=`小明每隔 ${a} 日去一次；小美每隔 ${b} 日去一次。<br>他們第一次再相遇是在第 <b>${L}</b> 日，所以 LCM(${a}, ${b}) = <b>${L}</b>。`;}
+drawLCM();
+const qs=[
+ {q:'pizza 平均切成 5 片，攞咗 3 片，係幾多？請輸入「分子/分母」。',a:'3/5',svg:`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M100,100 L100,20 A80,80 0 0 1 169,60 Z" fill="#f8c493" stroke="#6d7f95" stroke-width="3"/><path d="M100,100 L169,60 A80,80 0 0 1 169,140 Z" fill="#f8c493" stroke="#6d7f95" stroke-width="3"/><path d="M100,100 L169,140 A80,80 0 0 1 100,180 Z" fill="#f8c493" stroke="#6d7f95" stroke-width="3"/></svg>`,why:'分母 5＝切成 5 片；分子 3＝攞咗 3 片，所以是 3/5。'},
+ {q:'化簡 8/12。請輸入最簡分數。',a:'2/3',svg:`<svg viewBox="0 0 220 140"><rect x="20" y="30" width="180" height="80" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><rect x="20" y="30" width="120" height="80" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><text x="110" y="20" text-anchor="middle" font-weight="800" fill="#4f6fd8">8/12</text></svg>`,why:'8 和 12 的 HCF 是 4。8÷4=2，12÷4=3，所以是 2/3。'},
+ {q:'1/10 同 2/5，邊個較大？輸入 1/10 或 2/5。',a:'2/5',svg:`<svg viewBox="0 0 260 160"><circle cx="70" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L70,25 A55,55 0 0 1 97,32 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><circle cx="190" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L190,25 A55,55 0 0 1 237,52 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L237,52 A55,55 0 0 1 237,108 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/></svg>`,why:'把 2/5 通分為 4/10。兩個 pizza 都切成 10 片時，4 片多過 1 片，所以 2/5 較大。'},
+ {q:'3/8 同 1/4，邊個較大？',a:'3/8',svg:`<svg viewBox="0 0 260 160"><circle cx="70" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L70,25 A55,55 0 0 1 108,42 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L108,42 A55,55 0 0 1 125,80 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L125,80 A55,55 0 0 1 108,118 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><circle cx="190" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L190,25 A55,55 0 0 1 237,52 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L237,52 A55,55 0 0 1 237,108 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/></svg>`,why:'1/4 = 2/8。3 片八分之一多過 2 片八分之一，所以 3/8 較大。'},
+ {q:'1/2 + 1/4 = ？請輸入最簡分數或帶分數。',a:'3/4',svg:`<svg viewBox="0 0 280 160"><circle cx="70" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L70,25 A55,55 0 0 1 125,80 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L125,80 A55,55 0 0 1 70,135 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><circle cx="190" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L190,25 A55,55 0 0 1 237,52 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/><text x="140" y="150" text-anchor="middle" font-weight="900" fill="#4f6fd8">1/2 ＋ 1/4</text></svg>`,why:'1/2 = 2/4。2/4 + 1/4 = 3/4。分子 3 小於分母 4，所以是真分數，不用寫成帶分數。'},
+ {q:'4/5 + 5/8 = ？請輸入最簡分數或帶分數。',a:'1 17/40',svg:`<svg viewBox="0 0 280 160"><circle cx="70" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L70,25 A55,55 0 0 1 114,42 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L114,42 A55,55 0 0 1 125,80 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L125,80 A55,55 0 0 1 114,118 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L114,118 A55,55 0 0 1 70,135 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><circle cx="190" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L190,25 A55,55 0 0 1 224,36 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L224,36 A55,55 0 0 1 237,63 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L237,63 A55,55 0 0 1 237,97 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L237,97 A55,55 0 0 1 224,124 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L224,124 A55,55 0 0 1 190,135 Z" fill="#a7dfc1" stroke="#6d7f95" stroke-width="3"/><text x="140" y="155" text-anchor="middle" font-weight="900" fill="#4f6fd8">4/5 ＋ 5/8</text></svg>`,why:'通分至 40：4/5 = 32/40；5/8 = 25/40。32 + 25 = 57，得 57/40。因為 57 > 40，寫成帶分數 1 17/40；17 和 40 沒有公因數，所以已是最簡。'},
+ {q:'3/4 - 1/4 = ？請輸入最簡分數或帶分數。',a:'1/2',svg:`<svg viewBox="0 0 280 160"><circle cx="70" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L70,25 A55,55 0 0 1 118,42 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L118,42 A55,55 0 0 1 125,80 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L125,80 A55,55 0 0 1 118,118 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L118,118 A55,55 0 0 1 70,135 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><circle cx="190" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L190,25 A55,55 0 0 1 224,36 Z" fill="#f4b8c8" stroke="#6d7f95" stroke-width="3"/><text x="140" y="150" text-anchor="middle" font-weight="900" fill="#4f6fd8">3/4 − 1/4</text></svg>`,why:'分子相減：3-1=2，得 2/4；再化簡為 1/2。分子 1 小於分母 2，所以是真分數。'},
+ {q:'5/6 - 1/3 = ？請輸入最簡分數或帶分數。',a:'1/2',svg:`<svg viewBox="0 0 280 160"><circle cx="70" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L70,25 A55,55 0 0 1 118,42 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L118,42 A55,55 0 0 1 125,80 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L125,80 A55,55 0 0 1 118,118 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L118,118 A55,55 0 0 1 70,135 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><path d="M70,80 L70,135 A55,55 0 0 1 22,108 Z" fill="#a9c4f3" stroke="#6d7f95" stroke-width="3"/><circle cx="190" cy="80" r="55" fill="#eef2f7" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L190,25 A55,55 0 0 1 224,36 Z" fill="#f4b8c8" stroke="#6d7f95" stroke-width="3"/><path d="M190,80 L224,36 A55,55 0 0 1 245,80 Z" fill="#f4b8c8" stroke="#6d7f95" stroke-width="3"/><text x="140" y="150" text-anchor="middle" font-weight="900" fill="#4f6fd8">5/6 − 1/3</text></svg>`,why:'1/3 = 2/6。5/6 - 2/6 = 3/6 = 1/2。分子 1 小於分母 2，所以是真分數。'},
+ {q:'12 和 18 的 HCF 是多少？',a:'6',svg:`<svg viewBox="0 0 320 150"><text x="15" y="45" font-size="16">🔵🔵🔵🔵🔵🔵</text><text x="15" y="70" font-size="16">🔵🔵🔵🔵🔵🔵</text><text x="15" y="105" font-size="16">🟢🟢🟢🟢🟢🟢</text><text x="15" y="130" font-size="16">🟢🟢🟢🟢🟢🟢</text><text x="180" y="85" font-weight="800" fill="#7e63c9">每袋：2 藍 + 3 綠</text></svg>`,why:'12 和 18 都可被 6 整除；6 是它們最大的共同因數。'},
+ {q:'4 和 6 的 LCM 是多少？',a:'12',svg:`<svg viewBox="0 0 300 120"><text x="20" y="45" font-size="16" fill="#4f6fd8" font-weight="800">4、8、12、16…</text><text x="20" y="90" font-size="16" fill="#3d7f60" font-weight="800">6、12、18…</text><circle cx="230" cy="65" r="16" fill="#c3b1f0"/><text x="230" y="70" text-anchor="middle" font-weight="900" fill="#fff">12</text></svg>`,why:'4 的倍數：4、8、12；6 的倍數：6、12。第一個共同倍數是 12。'},
+ {q:'6 和 8 的 HCF 是多少？',a:'2',svg:`<svg viewBox="0 0 300 120"><text x="20" y="45" font-size="16" fill="#4f6fd8" font-weight="800">6＝2 × 3</text><text x="20" y="90" font-size="16" fill="#3d7f60" font-weight="800">8＝2 × 2 × 2</text><circle cx="230" cy="65" r="16" fill="#8fa8ec"/><text x="230" y="70" text-anchor="middle" font-weight="900" fill="#fff">2</text></svg>`,why:'6 = 2 × 3；8 = 2 × 2 × 2。共同質因數只有一個 2，所以 HCF 是 2。'},
+ {q:'6 和 8 的 LCM 是多少？',a:'24',svg:`<svg viewBox="0 0 300 120"><text x="20" y="45" font-size="16" fill="#4f6fd8" font-weight="800">6、12、18、24…</text><text x="20" y="90" font-size="16" fill="#3d7f60" font-weight="800">8、16、24…</text><circle cx="230" cy="65" r="16" fill="#c3b1f0"/><text x="230" y="70" text-anchor="middle" font-weight="900" fill="#fff">24</text></svg>`,why:'6 的倍數：6、12、18、24；8 的倍數：8、16、24。最小共同倍數是 24。'}
+];
+let answered=0,correct=0;
+function renderQuiz(){quizArea.innerHTML=qs.map((x,i)=>`<div class="quiz-item"><div class="q-title">${i+1}. ${x.q}</div><div class="q-visual">${x.svg}</div><div class="answer-row"><input id="ans${i}" placeholder="例如：3/4 或 1 17/40"><button class="btn" onclick="check(${i})">✅ 檢查</button></div><div id="fb${i}" class="feedback"></div></div>`).join('');answered=0;correct=0;updateProgress();}
+function norm(s){return String(s).replace(/\s+/g,' ').trim().toLowerCase();}
+function check(i){let val=norm(document.getElementById('ans'+i).value),fb=document.getElementById('fb'+i),x=qs[i];if(!val){fb.className='feedback bad';fb.innerHTML='請先輸入答案。';return;}if(!document.getElementById('ans'+i).dataset.done){answered++;document.getElementById('ans'+i).dataset.done='1';}if(val===norm(x.a)){correct++;fb.className='feedback ok';fb.innerHTML=`🎉 答對了！<div class="why">${x.why}</div>`;}else{fb.className='feedback bad';fb.innerHTML=`再看看圖像提示。<div class="why">正確答案是 <b>${x.a}</b>。<br>${x.why}</div>`;}updateProgress();}
+function updateProgress(){progress.textContent=`已完成 ${answered} / ${qs.length} 題｜答對 ${correct} 題`;}
+function resetQuiz(){renderQuiz();}
+renderQuiz();
+</script>
+</body>
+</html>
